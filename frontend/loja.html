@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourCloth — Painel da loja</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="celular">
+    <header class="topo">
+      <div>
+        <div class="logo">YourCloth</div>
+        <div class="slogan">Painel da loja parceira</div>
+      </div>
+      <div class="topo-acoes">
+        <span id="nomeLojaTopo" class="slogan" style="max-width:110px"></span>
+        <button type="button" id="botaoSair" class="botao-topo">Sair</button>
+      </div>
+    </header>
+
+    <main id="conteudo" class="conteudo" tabindex="-1">
+
+      <!-- TELA: pedidos recebidos — RF5 (a loja avança o status) -->
+      <section id="tela-pedidos" class="tela" hidden aria-labelledby="tituloPedidos">
+        <h2 id="tituloPedidos">Pedidos recebidos</h2>
+        <div class="abas" role="group" aria-label="Filtrar pedidos">
+          <button type="button" class="aba" data-filtro="novos" aria-pressed="true">Novos</button>
+          <button type="button" class="aba" data-filtro="andamento" aria-pressed="false">Em andamento</button>
+          <button type="button" class="aba" data-filtro="concluidos" aria-pressed="false">Concluídos</button>
+          <button type="button" class="aba" data-filtro="todos" aria-pressed="false">Todos</button>
+        </div>
+        <div id="listaPedidosLoja"></div>
+      </section>
+
+      <!-- TELA: catálogo — RF2 (criar, editar, excluir) -->
+      <section id="tela-catalogo" class="tela" hidden aria-labelledby="tituloCatalogo">
+        <div class="titulo-secao">
+          <h2 id="tituloCatalogo">Catálogo</h2>
+          <button type="button" id="botaoNovoProduto" class="botao-destaque botao-pequeno">+ Novo produto</button>
+        </div>
+        <div id="listaCatalogo"></div>
+      </section>
+
+      <!-- TELA: formulário de produto (criar/editar) -->
+      <section id="tela-form" class="tela" hidden aria-labelledby="tituloForm">
+        <button type="button" class="voltar" id="botaoVoltarForm">← Voltar ao catálogo</button>
+        <h2 id="tituloForm">Novo produto</h2>
+        <form id="formProduto" novalidate>
+          <div class="tela">
+            <div class="campo">
+              <label for="pfNome">Nome do produto</label>
+              <input id="pfNome" type="text" maxlength="60" autocomplete="off" aria-describedby="pfNomeErro">
+              <span id="pfNomeErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="pfCategoria">Categoria</label>
+              <select id="pfCategoria"></select>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="pfPreco">Preço (R$)</label>
+                <input id="pfPreco" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="pfPrecoErro">
+                <span id="pfPrecoErro" class="erro" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="pfPromo">Preço promocional</label>
+                <input id="pfPromo" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="pfPromoErro">
+                <span id="pfPromoErro" class="erro" role="alert"></span>
+              </div>
+            </div>
+            <p class="dica">Deixe a promoção em branco se o produto não estiver em oferta.</p>
+            <div class="campo">
+              <label for="pfEstoque">Estoque (unidades)</label>
+              <input id="pfEstoque" type="number" min="0" step="1" inputmode="numeric" aria-describedby="pfEstoqueErro">
+              <span id="pfEstoqueErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="pfTamanhos">Tamanhos (separados por vírgula)</label>
+              <input id="pfTamanhos" type="text" placeholder="P, M, G" autocomplete="off" aria-describedby="pfTamanhosErro">
+              <span id="pfTamanhosErro" class="erro" role="alert"></span>
+            </div>
+            <fieldset class="campo">
+              <legend>Cores disponíveis</legend>
+              <div id="pfCores" class="chips"></div>
+              <span id="pfCoresErro" class="erro" role="alert"></span>
+            </fieldset>
+            <div class="campo">
+              <label for="pfEmoji">"Foto" (emoji de exemplo)</label>
+              <select id="pfEmoji"></select>
+            </div>
+            <p class="simulado">Neste protótipo as fotos são ilustrações (emoji). Em um app de verdade a loja enviaria fotos e vídeos.</p>
+            <div class="campo">
+              <label for="pfDescricao">Descrição</label>
+              <textarea id="pfDescricao" maxlength="300" aria-describedby="pfDescricaoErro"></textarea>
+              <span id="pfDescricaoErro" class="erro" role="alert"></span>
+            </div>
+            <button type="submit" class="botao botao-largo">Salvar produto</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TELA: métricas — RF10 -->
+      <section id="tela-metricas" class="tela" hidden aria-labelledby="tituloMetricas">
+        <h2 id="tituloMetricas">Métricas da loja</h2>
+        <p class="suave">Calculadas a partir dos pedidos confirmados (inclui os de exemplo).</p>
+        <div id="resumoMetricas" class="resumo-metricas"></div>
+        <div class="cartao">
+          <h3>Vendas dos últimos 7 dias</h3>
+          <div id="graficoVendas" class="grafico" role="img" aria-label="Gráfico de vendas por dia"></div>
+          <div id="legendaVendas" class="legenda-grafico" aria-hidden="true"></div>
+          <table id="tabelaVendas" class="so-leitor"></table>
+        </div>
+        <div class="cartao">
+          <h3>Produtos mais vendidos</h3>
+          <ol id="rankingProdutos" class="ranking"></ol>
+        </div>
+      </section>
+
+      <!-- TELA: minha loja -->
+      <section id="tela-perfil" class="tela" hidden aria-labelledby="tituloPerfil">
+        <h2 id="tituloPerfil">Minha loja</h2>
+        <div id="dadosLoja" class="cartao"></div>
+        <button type="button" id="botaoResetar" class="botao-perigo botao-largo">Resetar dados de demonstração</button>
+      </section>
+    </main>
+
+    <nav class="menu-inferior" aria-label="Menu da loja">
+      <button type="button" class="menu-item" data-ir="pedidos"><span class="icone" aria-hidden="true">📥</span>Pedidos<span id="contadorPedidos" class="contador" hidden></span></button>
+      <button type="button" class="menu-item" data-ir="catalogo"><span class="icone" aria-hidden="true">🏷️</span>Catálogo</button>
+      <button type="button" class="menu-item" data-ir="metricas"><span class="icone" aria-hidden="true">📊</span>Métricas</button>
+      <button type="button" class="menu-item" data-ir="perfil"><span class="icone" aria-hidden="true">🏬</span>Minha loja</button>
+    </nav>
+
+    <div id="aviso" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app-loja.js"></script>
+</body>
+</html>

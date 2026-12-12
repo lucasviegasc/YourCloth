@@ -1,0 +1,428 @@
+/* ==========================================================
+   estilo.css — ESTILOS DO YOURCLOTH
+
+   Ideia: mobile-first. O CSS básico já serve para celular;
+   a moldura de celular só aparece em telas largas (lá embaixo,
+   dentro de @media). As cores ficam em variáveis (--nome) para
+   mudar o visual do app inteiro mexendo em um lugar só.
+   ========================================================== */
+
+:root {
+  --escuro: #2b211c;        /* cabeçalho, botões principais */
+  --escuro-2: #4a3b32;      /* hover dos botões escuros */
+  --fundo: #f5efe6;         /* bege de fundo do app */
+  --papel: #fffaf2;         /* cartões e campos */
+  --terra: #9c4116;         /* destaque terroso/laranja (links, selos, preço) */
+  --terra-clara: #f3d9c4;   /* fundo suave do destaque */
+  --texto: #2b211c;
+  --texto-suave: #655549;   /* textos secundários (contraste conferido) */
+  --borda: #cdbfae;
+  --verde: #2b6a3d;
+  --vermelho: #a3261e;
+  --foco: #ffbf47;          /* anel de foco amarelo: aparece no claro e no escuro */
+  --raio: 14px;
+  --sombra: 0 2px 8px rgba(43, 33, 28, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* fonte do sistema: nada para baixar */
+  color: var(--texto);
+  background: #d8cfc2;
+  line-height: 1.4;
+}
+
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; } /* garante que "hidden" sempre esconde */
+
+/* Foco visível para quem navega só com o teclado (WCAG). */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--escuro);
+}
+
+/* Link "pular para o conteúdo" (só aparece ao receber foco). */
+.pular {
+  position: absolute; left: -999px; top: 0;
+  background: var(--papel); padding: 8px 12px; z-index: 50;
+}
+.pular:focus { left: 8px; top: 8px; }
+
+/* Texto só para leitores de tela. */
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Moldura do celular ---------- */
+.celular {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--fundo);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .celular {
+    height: min(840px, 94vh);
+    border: 10px solid var(--escuro);
+    border-radius: 38px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ---------- Cabeçalho escuro com logotipo serifado ---------- */
+.topo {
+  background: var(--escuro);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.logo {
+  font-family: Georgia, "Times New Roman", serif; /* fonte serifada, como na Figura 3 */
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+.logo-grande { font-size: 2.4rem; text-align: center; }
+.slogan {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #f0d9c3;
+  text-transform: uppercase;
+}
+.topo-acoes { display: flex; gap: 6px; align-items: center; }
+.botao-topo {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #8d7b6d;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.botao-topo:hover { background: var(--escuro-2); }
+
+/* ---------- Área principal (rola) e menu inferior ---------- */
+.conteudo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+.tela > * + * { margin-top: 14px; }
+
+.menu-inferior {
+  display: flex;
+  background: var(--papel);
+  border-top: 1px solid var(--borda);
+  flex-shrink: 0;
+}
+.menu-item {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  font-size: 0.7rem;
+  color: var(--texto-suave);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+.menu-item .icone { font-size: 1.3rem; }
+.menu-item[aria-current="page"] { color: var(--terra); font-weight: bold; box-shadow: inset 0 3px 0 var(--terra); }
+.contador {
+  position: absolute; top: 2px; right: 22%;
+  background: var(--terra); color: #fff;
+  border-radius: 999px; min-width: 18px; height: 18px;
+  font-size: 0.7rem; display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+}
+
+/* Aviso rápido (substitui alert). */
+#aviso {
+  position: absolute; left: 16px; right: 16px; bottom: 76px;
+  background: var(--escuro); color: #fff;
+  padding: 10px 14px; border-radius: var(--raio);
+  text-align: center; font-size: 0.9rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 40;
+}
+#aviso.visivel { opacity: 1; }
+
+/* ---------- Botões ---------- */
+.botao, .botao-secundario, .botao-destaque, .botao-perigo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 999px;       /* arredondado, como na Figura 3 */
+  padding: 11px 20px;
+  border: 2px solid var(--escuro);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;           /* alvo de toque confortável */
+}
+.botao { background: var(--escuro); color: #fff; }
+.botao:hover { background: var(--escuro-2); }
+.botao-secundario { background: transparent; color: var(--escuro); }
+.botao-secundario:hover { background: var(--terra-clara); }
+.botao-destaque { background: var(--terra); border-color: var(--terra); color: #fff; }
+.botao-destaque:hover { filter: brightness(0.9); }
+.botao-perigo { background: transparent; border-color: var(--vermelho); color: var(--vermelho); }
+.botao-perigo:hover { background: #fbe4e2; }
+.botao-largo { width: 100%; }
+.botao-pequeno { padding: 6px 12px; min-height: 36px; font-size: 0.85rem; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Formulários ---------- */
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label, .campo legend { font-size: 0.85rem; font-weight: 600; }
+.campo input, .campo select, .campo textarea {
+  background: var(--papel);
+  border: 1px solid #8f7f70;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+}
+.campo textarea { min-height: 80px; resize: vertical; }
+.erro { color: var(--vermelho); font-size: 0.85rem; min-height: 1.2em; }
+.dica { color: var(--texto-suave); font-size: 0.8rem; }
+fieldset { border: none; padding: 0; margin: 0; }
+.linha-campos { display: flex; gap: 10px; }
+.linha-campos > * { flex: 1; min-width: 0; }
+
+/* Opções tipo "cartão" (entrega/retirada, tipo de conta): radio + texto. */
+.opcoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.opcao { flex: 1; min-width: 120px; }
+.opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcao span {
+  display: block; text-align: center; padding: 11px 10px;
+  background: var(--papel); border: 2px solid var(--borda);
+  border-radius: var(--raio); cursor: pointer; font-weight: 600;
+}
+.opcao input:checked + span { border-color: var(--escuro); background: var(--terra-clara); }
+.opcao input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; box-shadow: 0 0 0 2px var(--escuro); }
+
+/* ---------- Cartões, listas e selos ---------- */
+.cartao {
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px;
+  box-shadow: var(--sombra);
+}
+.cartao > * + * { margin-top: 8px; }
+.titulo-secao { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.suave { color: var(--texto-suave); font-size: 0.85rem; }
+.vazio { text-align: center; color: var(--texto-suave); padding: 24px 8px; }
+.selo {
+  display: inline-block; background: var(--terra); color: #fff;
+  border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 600;
+}
+.selo-neutro { background: var(--terra-clara); color: var(--escuro); }
+.selo-verde { background: #dcefe0; color: var(--verde); }
+.selo-vermelho { background: #fbe4e2; color: var(--vermelho); }
+.estrelas { color: var(--terra); letter-spacing: 1px; }
+.preco { font-weight: bold; color: var(--terra); }
+.preco-antigo { text-decoration: line-through; color: var(--texto-suave); font-weight: normal; font-size: 0.85rem; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Abas (Recentes / Promoções / Favoritos / Categorias). */
+.abas { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.aba {
+  flex-shrink: 0; background: var(--papel); border: 1px solid var(--borda);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 0.9rem;
+}
+.aba[aria-selected="true"], .aba[aria-pressed="true"] { background: var(--escuro); border-color: var(--escuro); color: #fff; }
+
+/* Chips de categoria. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: var(--papel); border: 1px solid var(--borda); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer;
+}
+.chip:hover { background: var(--terra-clara); }
+.chip[aria-pressed="true"] { background: var(--escuro); color: #fff; border-color: var(--escuro); }
+
+/* Seletor de tamanho e cor na página do produto. */
+.seletor { display: flex; flex-wrap: wrap; gap: 8px; }
+.seletor button {
+  min-width: 44px; min-height: 44px; padding: 6px 12px;
+  background: var(--papel); border: 2px solid var(--borda);
+  border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.seletor button[aria-pressed="true"] { border-color: var(--escuro); background: var(--terra-clara); }
+.amostra { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #777; margin-right: 6px; vertical-align: middle; }
+
+/* ==========================================================
+   PARTE 2 — telas específicas
+   ========================================================== */
+
+/* ---------- Produtos: grade de cartões e "foto" placeholder ---------- */
+.grade-produtos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.produto-cartao {
+  background: var(--papel); border: 1px solid var(--borda); border-radius: var(--raio);
+  overflow: hidden; cursor: pointer; text-align: left; padding: 0; width: 100%;
+  display: flex; flex-direction: column; box-shadow: var(--sombra);
+}
+.produto-cartao:hover { border-color: var(--escuro); }
+.produto-foto {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.2rem; aspect-ratio: 1 / 1; position: relative;
+}
+.produto-foto .selo { position: absolute; top: 8px; left: 8px; }
+.produto-info { padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.produto-nome { font-weight: 600; font-size: 0.9rem; }
+.produto-loja { font-size: 0.75rem; color: var(--texto-suave); }
+
+/* Foto grande na página do produto (com miniaturas trocáveis). */
+.foto-grande { font-size: 6rem; aspect-ratio: 4 / 3; border-radius: var(--raio); display: flex; align-items: center; justify-content: center; }
+.miniaturas { display: flex; gap: 8px; }
+.miniaturas button {
+  width: 56px; height: 56px; border-radius: 10px; border: 2px solid var(--borda);
+  font-size: 1.6rem; cursor: pointer; background: var(--papel);
+}
+.miniaturas button[aria-pressed="true"] { border-color: var(--escuro); }
+
+/* ---------- Tela de entrada (index.html) ---------- */
+.entrada { background: var(--escuro); color: #fff; text-align: center; padding: 28px 16px 16px; }
+.entrada > * + * { margin-top: 6px; }
+.painel-login { background: var(--papel); border-radius: 22px 22px 0 0; padding: 18px 16px; margin-top: 0; }
+.painel-login .tela > * + * { margin-top: 12px; }
+.demo { background: var(--terra-clara); border: 1px dashed var(--terra); border-radius: var(--raio); padding: 12px; }
+.demo > * + * { margin-top: 8px; }
+
+/* ---------- Carrinho ---------- */
+.item-carrinho { display: flex; gap: 10px; align-items: center; }
+.item-carrinho .mini-foto {
+  width: 56px; height: 56px; border-radius: 10px; font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.item-carrinho .dados { flex: 1; min-width: 0; }
+.quantidade { display: inline-flex; align-items: center; gap: 6px; }
+.quantidade button {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--escuro);
+  background: var(--papel); cursor: pointer; font-size: 1.1rem;
+}
+.total { font-size: 1.2rem; font-weight: bold; }
+
+/* ---------- Linha do tempo do pedido (RF5) ---------- */
+.linha-tempo { list-style: none; margin: 0; padding: 0 0 0 4px; }
+.linha-tempo li {
+  position: relative; padding: 0 0 16px 28px; color: var(--texto-suave);
+  border-left: 3px solid var(--borda); margin-left: 8px;
+}
+.linha-tempo li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.linha-tempo li::before {
+  content: ""; position: absolute; left: -11px; top: 0;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--papel); border: 3px solid var(--borda);
+}
+.linha-tempo li.feito { color: var(--texto); border-left-color: var(--verde); }
+.linha-tempo li.feito::before { background: var(--verde); border-color: var(--verde); }
+.linha-tempo li.atual { font-weight: bold; }
+.linha-tempo li.atual::before { border-color: var(--terra); background: var(--terra-clara); }
+.linha-tempo .hora { display: block; font-weight: normal; font-size: 0.8rem; color: var(--texto-suave); }
+
+/* ---------- Notificações ---------- */
+.notificacao { display: flex; gap: 10px; align-items: flex-start; }
+.notificacao.nao-lida { border-left: 5px solid var(--terra); }
+.notificacao .icone { font-size: 1.4rem; }
+
+/* ---------- Avaliação (formulário de estrelas) ---------- */
+.estrelas-escolha { display: flex; gap: 4px; }
+.estrelas-escolha button {
+  background: none; border: none; font-size: 2rem; cursor: pointer;
+  color: #8f7f70; min-width: 44px; min-height: 44px;
+}
+.estrelas-escolha button.marcada { color: var(--terra); }
+.avaliacao { border-top: 1px solid var(--borda); padding-top: 8px; }
+
+/* ---------- Painel da loja ---------- */
+.pedido-loja > * + * { margin-top: 8px; }
+.resumo-metricas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.metrica { background: var(--papel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px; }
+.metrica .valor { font-size: 1.4rem; font-weight: bold; color: var(--escuro); }
+.metrica .rotulo { font-size: 0.8rem; color: var(--texto-suave); }
+
+/* Gráfico de barras feito só com HTML e CSS (RF10). */
+.grafico { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 8px; border-bottom: 2px solid var(--escuro); }
+.grafico .coluna { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+.grafico .barra { width: 100%; background: var(--terra); border-radius: 6px 6px 0 0; min-height: 2px; }
+.grafico .valor-barra { font-size: 0.65rem; color: var(--texto-suave); }
+.legenda-grafico { display: flex; gap: 6px; }
+.legenda-grafico span { flex: 1; text-align: center; font-size: 0.7rem; color: var(--texto-suave); }
+
+/* Barras horizontais (mais vendidos). */
+.ranking { list-style: none; margin: 0; padding: 0; }
+.ranking li { margin-bottom: 10px; }
+.ranking .trilho { background: #e5dacb; border-radius: 6px; height: 10px; margin-top: 4px; }
+.ranking .preenchido { background: var(--escuro); height: 100%; border-radius: 6px; }
+
+/* ---------- Tabela simples da loja (catálogo) ---------- */
+.linha-produto { display: flex; gap: 10px; align-items: center; }
+.linha-produto .mini-foto {
+  width: 48px; height: 48px; border-radius: 10px; font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.linha-produto .dados { flex: 1; min-width: 0; }
+
+/* Caixa de simulação (pagamento fictício, foto simulada). */
+.simulado {
+  background: #eee6d8; border: 1px dashed #8f7f70; border-radius: 10px;
+  padding: 10px; font-size: 0.85rem; color: var(--texto-suave);
+}
+
+/* Voltar. */
+.voltar {
+  background: none; border: none; cursor: pointer; font-weight: 600;
+  color: var(--escuro); padding: 6px 0; min-height: 44px;
+}
+
+/* Quem prefere menos movimento não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Caixinha de cor no formulário de produto da loja. */
+.caixa-cor {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  background: var(--papel); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer;
+}
+.caixa-cor input { width: 18px; height: 18px; }
+
+/* Os títulos recebem foco por código (para leitores de tela), mas não são
+   botões: não precisam de anel de foco. */
+h2:focus, h2:focus-visible, .conteudo:focus, .conteudo:focus-visible { outline: none; box-shadow: none; }
+
+/* ---------- Indicador de carregamento (integração com a API) ----------
+   Aparece só quando uma resposta do servidor demora. Usa as mesmas
+   variáveis de cor e o mesmo raio do restante do app. */
+#carregando {
+  position: absolute; top: 72px; left: 50%; transform: translateX(-50%);
+  background: var(--papel); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 999px;
+  padding: 6px 16px; font-size: 0.85rem;
+  box-shadow: var(--sombra); z-index: 45;
+}

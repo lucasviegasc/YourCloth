@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourCloth — Cliente</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="celular">
+    <header class="topo">
+      <div>
+        <div class="logo">YourCloth</div>
+        <div class="slogan">Sua moda, do seu jeito</div>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" id="botaoRegiao" class="botao-topo" aria-label="Trocar região">📍 <span id="nomeRegiao">Região</span></button>
+        <button type="button" id="botaoConta" class="botao-topo" aria-label="Minha conta">👤 Conta</button>
+      </div>
+    </header>
+
+    <!-- Todas as telas ficam aqui; o JavaScript mostra uma por vez (mostrarTela). -->
+    <main id="conteudo" class="conteudo" tabindex="-1">
+
+      <!-- TELA: região (GPS ou manual) — RF1 -->
+      <section id="tela-regiao" class="tela" hidden aria-labelledby="tituloRegiao">
+        <h2 id="tituloRegiao">Onde você está?</h2>
+        <p class="suave">O YourCloth mostra só as lojas do seu bairro. A localização fica no seu navegador e não é enviada para lugar nenhum.</p>
+        <button type="button" id="botaoGps" class="botao botao-largo">📡 Usar minha localização (GPS)</button>
+        <p id="statusGps" class="suave" role="status" aria-live="polite"></p>
+        <div class="campo">
+          <label for="selectRegiao">Ou escolha o bairro manualmente</label>
+          <select id="selectRegiao"></select>
+        </div>
+        <button type="button" id="botaoConfirmarRegiao" class="botao-destaque botao-largo">Confirmar região</button>
+      </section>
+
+      <!-- TELA: início — RF3 (recomendação) e RF8 (abas) -->
+      <section id="tela-home" class="tela" hidden aria-labelledby="tituloHome">
+        <h2 id="tituloHome">Olá!</h2>
+        <p id="resumoRegiao" class="suave"></p>
+
+        <h3>✨ Para você</h3>
+        <p class="dica">Sugestões baseadas no que você viu, favoritou e comprou.</p>
+        <div id="listaRecomendados" class="grade-produtos"></div>
+
+        <div id="abasHome" class="abas" role="tablist" aria-label="Seções da loja">
+          <button type="button" class="aba" role="tab" id="aba-recentes" data-aba="recentes" aria-selected="true">Recentes</button>
+          <button type="button" class="aba" role="tab" id="aba-promocoes" data-aba="promocoes" aria-selected="false">Promoções</button>
+          <button type="button" class="aba" role="tab" id="aba-favoritos" data-aba="favoritos" aria-selected="false">Favoritos</button>
+          <button type="button" class="aba" role="tab" id="aba-categorias" data-aba="categorias" aria-selected="false">Categorias</button>
+        </div>
+        <div id="painelAbas" role="tabpanel" aria-labelledby="aba-recentes"></div>
+      </section>
+
+      <!-- TELA: busca com filtros — RF4 -->
+      <section id="tela-busca" class="tela" hidden aria-labelledby="tituloBusca">
+        <h2 id="tituloBusca">Buscar</h2>
+        <div class="campo">
+          <label for="buscaTexto">O que você procura?</label>
+          <input id="buscaTexto" type="search" placeholder="camisa, vestido, tênis...">
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="filtroCategoria">Categoria</label>
+            <select id="filtroCategoria"></select>
+          </div>
+          <div class="campo">
+            <label for="filtroTamanho">Tamanho</label>
+            <select id="filtroTamanho"></select>
+          </div>
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="filtroCor">Cor</label>
+            <select id="filtroCor"></select>
+          </div>
+          <div class="campo">
+            <label for="filtroAvaliacao">Avaliação mínima</label>
+            <select id="filtroAvaliacao">
+              <option value="0">Qualquer</option>
+              <option value="3">3 ★ ou mais</option>
+              <option value="4">4 ★ ou mais</option>
+              <option value="5">5 ★</option>
+            </select>
+          </div>
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="filtroPrecoMin">Preço mínimo (R$)</label>
+            <input id="filtroPrecoMin" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="filtroPrecoMax">Preço máximo (R$)</label>
+            <input id="filtroPrecoMax" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+        </div>
+        <button type="button" id="botaoLimparBusca" class="botao-secundario botao-pequeno">Limpar filtros</button>
+        <p id="contagemBusca" class="suave" role="status" aria-live="polite"></p>
+        <div id="resultadosBusca" class="grade-produtos"></div>
+      </section>
+
+      <!-- TELA: produto — Figura 2 (página do produto) -->
+      <section id="tela-produto" class="tela" hidden aria-labelledby="produtoNome">
+        <button type="button" class="voltar" data-voltar>← Voltar</button>
+        <div id="fotoProduto" class="foto-grande" role="img" aria-label="Foto do produto"></div>
+        <div id="miniaturasProduto" class="miniaturas" role="group" aria-label="Fotos do produto"></div>
+        <h2 id="produtoNome"></h2>
+        <p id="produtoPreco"></p>
+        <p id="produtoLoja" class="suave"></p>
+        <p id="produtoDescricao"></p>
+
+        <div class="campo">
+          <span id="rotuloTamanho"><strong>Tamanho</strong></span>
+          <div id="seletorTamanho" class="seletor" role="group" aria-labelledby="rotuloTamanho"></div>
+        </div>
+        <div class="campo">
+          <span id="rotuloCor"><strong>Cor</strong></span>
+          <div id="seletorCor" class="seletor" role="group" aria-labelledby="rotuloCor"></div>
+        </div>
+        <p id="produtoEstoque" class="suave"></p>
+        <p id="erroProduto" class="erro" role="alert"></p>
+
+        <div class="acoes">
+          <button type="button" id="botaoAdicionar" class="botao-destaque">🛒 Adicionar ao carrinho</button>
+          <button type="button" id="botaoFavoritar" class="botao-secundario" aria-pressed="false">♡ Favoritar loja</button>
+        </div>
+
+        <h3>Avaliações</h3>
+        <div id="listaAvaliacoes"></div>
+      </section>
+
+      <!-- TELA: ficha da loja -->
+      <section id="tela-loja" class="tela" hidden aria-labelledby="lojaNome">
+        <button type="button" class="voltar" data-voltar>← Voltar</button>
+        <h2 id="lojaNome"></h2>
+        <div id="lojaDados" class="cartao"></div>
+        <button type="button" id="botaoFavoritarLoja" class="botao-secundario" aria-pressed="false">♡ Favoritar loja</button>
+        <h3>Produtos da loja</h3>
+        <div id="lojaProdutos" class="grade-produtos"></div>
+      </section>
+
+      <!-- TELA: carrinho — RF6 (entrega/retirada) e pagamento simulado -->
+      <section id="tela-carrinho" class="tela" hidden aria-labelledby="tituloCarrinho">
+        <h2 id="tituloCarrinho">Carrinho</h2>
+        <div id="itensCarrinho"></div>
+
+        <form id="formPedido" novalidate>
+          <div id="blocoFinalizar" class="tela">
+            <fieldset class="campo">
+              <legend>Como você quer receber?</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="entrega" value="entrega" checked><span>🛵 Entrega em casa</span></label>
+                <label class="opcao"><input type="radio" name="entrega" value="retirada"><span>🏬 Retirar na loja</span></label>
+              </div>
+            </fieldset>
+            <div id="campoEndereco" class="campo">
+              <label for="enderecoEntrega">Endereço (fictício)</label>
+              <input id="enderecoEntrega" type="text" value="Rua das Mangueiras, 100" autocomplete="off">
+            </div>
+
+            <fieldset class="campo">
+              <legend>Forma de pagamento</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="pagamento" value="cartao" checked><span>💳 Cartão</span></label>
+                <label class="opcao"><input type="radio" name="pagamento" value="pix"><span>⚡ PIX</span></label>
+                <label class="opcao"><input type="radio" name="pagamento" value="boleto"><span>🧾 Boleto</span></label>
+              </div>
+            </fieldset>
+            <div class="simulado">
+              <strong>Pagamento simulado.</strong> Nenhum dado de cartão é pedido e nada é cobrado.
+              <label style="display:block; margin-top:8px">
+                <input type="checkbox" id="simularRecusa"> Simular pagamento recusado (para testar o "tentar novamente")
+              </label>
+            </div>
+
+            <div class="cartao">
+              <div class="linha"><span>Produtos</span><span id="resumoSubtotal"></span></div>
+              <div class="linha"><span>Entrega</span><span id="resumoFrete"></span></div>
+              <div class="linha total"><span>Total</span><span id="resumoTotal"></span></div>
+            </div>
+            <p id="erroPagamento" class="erro" role="alert"></p>
+            <button type="submit" class="botao-destaque botao-largo">Confirmar pedido</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TELA: meus pedidos -->
+      <section id="tela-pedidos" class="tela" hidden aria-labelledby="tituloPedidos">
+        <h2 id="tituloPedidos">Meus pedidos</h2>
+        <div id="listaPedidos"></div>
+      </section>
+
+      <!-- TELA: detalhe do pedido — RF5 (linha do tempo) e RF7 (avaliar) -->
+      <section id="tela-pedido" class="tela" hidden aria-labelledby="pedidoTitulo">
+        <button type="button" class="voltar" data-voltar>← Voltar</button>
+        <h2 id="pedidoTitulo"></h2>
+        <div id="pedidoResumo" class="cartao"></div>
+        <h3>Acompanhamento</h3>
+        <ol id="linhaTempo" class="linha-tempo"></ol>
+        <div id="areaAvaliar"></div>
+      </section>
+
+      <!-- TELA: central de notificações — RF9 (simulada) -->
+      <section id="tela-avisos" class="tela" hidden aria-labelledby="tituloAvisos">
+        <div class="titulo-secao">
+          <h2 id="tituloAvisos">Avisos</h2>
+          <button type="button" id="botaoLerTodas" class="botao-secundario botao-pequeno">Marcar todas como lidas</button>
+        </div>
+        <p class="simulado">Avisos dentro do app (ainda não há notificação push no celular).</p>
+        <div id="listaAvisos"></div>
+      </section>
+
+      <!-- TELA: conta -->
+      <section id="tela-conta" class="tela" hidden aria-labelledby="tituloConta">
+        <h2 id="tituloConta">Minha conta</h2>
+        <div id="dadosConta" class="cartao"></div>
+        <button type="button" id="contaTrocarRegiao" class="botao-secundario botao-largo">Trocar região</button>
+        <button type="button" id="contaResetar" class="botao-perigo botao-largo">Resetar dados de demonstração</button>
+        <button type="button" id="contaSair" class="botao botao-largo">Sair</button>
+      </section>
+    </main>
+
+    <nav class="menu-inferior" aria-label="Menu principal">
+      <button type="button" class="menu-item" data-ir="home"><span class="icone" aria-hidden="true">🏠</span>Início</button>
+      <button type="button" class="menu-item" data-ir="busca"><span class="icone" aria-hidden="true">🔍</span>Buscar</button>
+      <button type="button" class="menu-item" data-ir="carrinho"><span class="icone" aria-hidden="true">🛒</span>Carrinho<span id="contadorCarrinho" class="contador" hidden></span></button>
+      <button type="button" class="menu-item" data-ir="pedidos"><span class="icone" aria-hidden="true">📦</span>Pedidos</button>
+      <button type="button" class="menu-item" data-ir="avisos"><span class="icone" aria-hidden="true">🔔</span>Avisos<span id="contadorAvisos" class="contador" hidden></span></button>
+    </nav>
+
+    <div id="aviso" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app-cliente.js"></script>
+</body>
+</html>

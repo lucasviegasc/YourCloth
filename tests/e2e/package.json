@@ -1,0 +1,9 @@
+{
+  "name": "yourcloth-e2e",
+  "private": true,
+  "scripts": {
+    "e2e": "node fluxo.e2e.js",
+    "visual": "node comparar-visual.js"
+  },
+  "dependencies": { "playwright": "^1.50.0", "pixelmatch": "^5.3.0", "pngjs": "^7.0.0" }
+}

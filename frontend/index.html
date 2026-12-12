@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourCloth — Entrar</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <div class="celular">
+    <!-- Cabeçalho escuro com logotipo serifado (inspirado na Figura 3) -->
+    <header class="entrada">
+      <h1 class="logo logo-grande">YourCloth</h1>
+      <p class="slogan">Sua moda, do seu jeito</p>
+    </header>
+
+    <main id="principal" class="conteudo painel-login" tabindex="-1">
+      <div class="tela">
+
+        <!-- Aparece só se já existir uma sessão salva -->
+        <div id="sessaoAtiva" class="cartao" hidden>
+          <p>Você já entrou como <strong id="sessaoNome"></strong>.</p>
+          <div class="acoes">
+            <a id="sessaoLink" class="botao botao-pequeno" href="cliente.html">Continuar</a>
+            <button type="button" id="botaoSair" class="botao-secundario botao-pequeno">Sair</button>
+          </div>
+        </div>
+
+        <!-- Escolha do tipo de conta -->
+        <fieldset class="campo">
+          <legend>Como você quer usar o YourCloth?</legend>
+          <div class="opcoes">
+            <label class="opcao">
+              <input type="radio" name="tipo" value="cliente" checked>
+              <span>🛍️ Sou cliente<br><small>Comprar roupas e acessórios</small></span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="tipo" value="loja">
+              <span>🏬 Tenho loja<br><small>Vender meus produtos</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="simulado">
+          Projeto acadêmico: use apenas <strong>dados fictícios</strong>.
+          Nome, e-mail, telefone e senha são enviados ao servidor (a senha é guardada
+          só como hash). CPF e data de nascimento são apenas conferidos na tela e
+          descartados: não são enviados nem salvos.
+        </p>
+
+        <!-- ===== CRIAR CONTA (cadastro) ===== -->
+        <form id="formCadastro" novalidate>
+          <h2 id="tituloCadastro">Dados do cliente</h2>
+
+          <!-- Campos do cliente (Figura 3, esquerda) -->
+          <div id="camposCliente" class="tela">
+            <div class="campo">
+              <label for="cNome">Nome completo</label>
+              <input id="cNome" type="text" placeholder="Ana Souza" autocomplete="off" aria-describedby="cNomeErro">
+              <span id="cNomeErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="cEmail">E-mail</label>
+              <input id="cEmail" type="email" placeholder="ana@exemplo.com" autocomplete="off" aria-describedby="cEmailErro">
+              <span id="cEmailErro" class="erro" role="alert"></span>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="cTelefone">Telefone</label>
+                <input id="cTelefone" type="text" inputmode="numeric" placeholder="(11) 90000-0000" autocomplete="off" aria-describedby="cTelefoneErro">
+                <span id="cTelefoneErro" class="erro" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="cCpf">CPF</label>
+                <input id="cCpf" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" aria-describedby="cCpfErro">
+                <span id="cCpfErro" class="erro" role="alert"></span>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="cNascimento">Data de nascimento</label>
+              <input id="cNascimento" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" autocomplete="off" aria-describedby="cNascimentoErro">
+              <span id="cNascimentoErro" class="erro" role="alert"></span>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="cSenha">Senha</label>
+                <input id="cSenha" type="password" placeholder="mín. 8 caracteres" autocomplete="new-password" aria-describedby="cSenhaErro">
+                <span id="cSenhaErro" class="erro" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="cSenha2">Confirmar senha</label>
+                <input id="cSenha2" type="password" autocomplete="new-password" aria-describedby="cSenha2Erro">
+                <span id="cSenha2Erro" class="erro" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos da loja (Figura 3, direita) -->
+          <div id="camposLoja" class="tela" hidden>
+            <div class="campo">
+              <label for="lNome">Nome da loja</label>
+              <input id="lNome" type="text" placeholder="Ex: Estilo Carioca" autocomplete="off" aria-describedby="lNomeErro">
+              <span id="lNomeErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="lCnpj">CNPJ (fictício)</label>
+              <input id="lCnpj" type="text" inputmode="numeric" placeholder="00.000.000/0001-00" autocomplete="off" aria-describedby="lCnpjErro">
+              <span id="lCnpjErro" class="erro" role="alert"></span>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="lTelefone">Telefone</label>
+                <input id="lTelefone" type="text" inputmode="numeric" placeholder="(11) 90000-0000" autocomplete="off" aria-describedby="lTelefoneErro">
+                <span id="lTelefoneErro" class="erro" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="lSegmento">Segmento</label>
+                <select id="lSegmento">
+                  <option>Feminino</option>
+                  <option>Masculino</option>
+                  <option>Unissex</option>
+                  <option>Infantil</option>
+                  <option>Esportivo</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="lRegiao">Bairro / região da loja</label>
+              <select id="lRegiao"></select>
+            </div>
+            <div class="campo">
+              <label for="lEmail">E-mail comercial</label>
+              <input id="lEmail" type="email" placeholder="loja@exemplo.com" autocomplete="off" aria-describedby="lEmailErro">
+              <span id="lEmailErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="lDescricao">Descrição da loja</label>
+              <textarea id="lDescricao" placeholder="Fale sobre sua loja..." aria-describedby="lDescricaoErro"></textarea>
+              <span id="lDescricaoErro" class="erro" role="alert"></span>
+            </div>
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="lSenha">Senha</label>
+                <input id="lSenha" type="password" placeholder="mín. 8 caracteres" autocomplete="new-password" aria-describedby="lSenhaErro">
+                <span id="lSenhaErro" class="erro" role="alert"></span>
+              </div>
+              <div class="campo">
+                <label for="lSenha2">Confirmar senha</label>
+                <input id="lSenha2" type="password" autocomplete="new-password" aria-describedby="lSenha2Erro">
+                <span id="lSenha2Erro" class="erro" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin-top:12px"><button type="submit" class="botao botao-largo">Criar conta</button></p>
+          <p class="suave" style="text-align:center; margin-top:10px">ou</p>
+          <p style="margin-top:10px">
+            <button type="button" id="botaoGoogle" class="botao-secundario botao-largo">Continuar com Google (simulado)</button>
+          </p>
+          <p class="suave" style="text-align:center; margin-top:12px">
+            Já tem conta? <button type="button" id="irParaEntrar" class="voltar" style="color:var(--terra)">Entrar agora</button>
+          </p>
+        </form>
+
+        <!-- ===== ENTRAR (conta já existente) ===== -->
+        <form id="formEntrar" novalidate hidden>
+          <h2>Entrar</h2>
+          <div class="tela">
+            <div class="campo">
+              <label for="eEmail">E-mail</label>
+              <input id="eEmail" type="email" autocomplete="off" aria-describedby="eEmailErro">
+              <span id="eEmailErro" class="erro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label for="eSenha">Senha</label>
+              <input id="eSenha" type="password" autocomplete="off" aria-describedby="eSenhaErro">
+              <span id="eSenhaErro" class="erro" role="alert"></span>
+            </div>
+            <p class="dica">Use o e-mail e a senha cadastrados. Em ambiente de demonstração, os atalhos abaixo entram com contas fictícias.</p>
+          </div>
+          <p style="margin-top:12px"><button type="submit" class="botao botao-largo">Entrar</button></p>
+          <p class="suave" style="text-align:center; margin-top:12px">
+            Ainda não tem conta? <button type="button" id="irParaCadastro" class="voltar" style="color:var(--terra)">Criar conta</button>
+          </p>
+        </form>
+
+        <!-- ===== Atalhos de demonstração ===== -->
+        <section class="demo" aria-labelledby="tituloDemo">
+          <h2 id="tituloDemo">Atalhos de demonstração</h2>
+          <div class="acoes">
+            <button type="button" id="demoCliente" class="botao-destaque botao-pequeno">Entrar como cliente demo</button>
+            <button type="button" id="demoLoja" class="botao botao-pequeno">Entrar como loja demo</button>
+          </div>
+          <button type="button" id="botaoResetar" class="botao-perigo botao-pequeno">Resetar dados de demonstração</button>
+        </section>
+      </div>
+    </main>
+
+    <div id="aviso" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Ordem importa: config.js (endereço da API), util.js (funções), api.js (conversa com o servidor),
+       dados.js (constantes) e, por último, a lógica da página. -->
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app-login.js"></script>
+</body>
+</html>
