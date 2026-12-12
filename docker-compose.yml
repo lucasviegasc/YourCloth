@@ -1,0 +1,38 @@
+# Ambiente de desenvolvimento/demonstração: PostgreSQL + API (que também entrega o site).
+#   1) cp .env.example .env   (e troque o JWT_SECRET)
+#   2) docker compose up --build
+#   3) abra http://localhost:3000  (documentação da API: http://localhost:3000/api/docs)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-yourcloth}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yourcloth}
+      POSTGRES_DB: ${POSTGRES_DB:-yourcloth}
+    volumes:
+      - yourcloth-db:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"   # só acessível da própria máquina
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yourcloth} -d ${POSTGRES_DB:-yourcloth}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development          # permite o seed de demonstração (em production ele é bloqueado)
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-yourcloth}:${POSTGRES_PASSWORD:-yourcloth}@db:5432/${POSTGRES_DB:-yourcloth}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env (32+ caracteres)}
+      ENABLE_DEMO: ${ENABLE_DEMO:-true}
+      SEMEAR_SE_VAZIO: ${SEMEAR_SE_VAZIO:-true}
+    ports:
+      - "3000:3000"
+
+volumes:
+  yourcloth-db:
